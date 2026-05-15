@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>GET PRACTICE</title>
+    </head>
+    <body>
+        <h1>This is the home page of the site</h1>
+        <button onclick="getdata()">Load Data</button>
+        <h1 id="message" aria-placeholder="username"></h1>
+        <script>
+            async function getdata() {
+                const response = await fetch("/info")
+
+                const result = await response.json()
+
+                 document.getElementById("message").innerText =
+                result.Name
+                
+            }
+        </script>
+
+    </body>
+</html>

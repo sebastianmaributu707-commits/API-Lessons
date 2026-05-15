@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Flask Post Example</title>
+
+    </head>
+    <body>
+        <h1>Register User</h1>
+
+        <input type="text" id="username" placeholder="Enter username">
+        <input type="number" id="age" placeholder="Enter age">
+
+        <button onclick="sendData()">Send</button>
+
+
+        <script>
+            async function sendData(params) {
+                const data={
+                    username: document.getElementById("username").value,
+                    age:document.getElementById("age").value 
+
+                }
+
+                const response = await fetch("/register",{method:"POST",
+                    headers:{"Content-Type":"application/json"},
+                    body:JSON.stringify(data)
+                })
+
+                const result= await response.json()
+                console.log(result)
+                
+            }
+        </script>
+    </body>
+</html>

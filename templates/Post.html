@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Post</title>
+    </head>
+    <body>
+        <h3>This is a Post method</h3>
+
+        <input type="text" id="username" placeholder="Username"><br>
+        <br>
+
+        <input type="number" id="age" placeholder="Age"><br>
+        <br>
+
+        <button onlick="senddata()"> Send </button>
+
+        <script>
+
+            async function senddata() {
+
+                const data={
+                    username: document.getElementById("username").value(),
+                    age: document.getElementById("age").value()
+
+                }
+                
+                const response= await fetch("/register",{
+                    method:"POST",
+                    headers: { "Content-Type":"application/json"},
+
+                    body: JSON.stringify(data)
+                })
+            }
+
+        </script>
+    </body>
+</html>
